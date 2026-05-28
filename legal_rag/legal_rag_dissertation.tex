@@ -1,0 +1,1354 @@
+%================================================================
+%  M.Tech. Dissertation — SVNIT Surat
+%  LegalRAG: A Hybrid Retrieval-Augmented Generation Framework
+%             for Indian Legal Document Analysis
+%================================================================
+\documentclass[12pt,a4paper,oneside]{report}
+
+%----------------------------------------------------------------
+% Core packages
+%----------------------------------------------------------------
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{multirow}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage{float}
+\usepackage{setspace}
+\usepackage{geometry}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{tocloft}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{enumitem}
+\usepackage{parskip}
+\usepackage{emptypage}
+\usepackage{appendix}
+
+%----------------------------------------------------------------
+% Page layout — one-sided, A4, binding margin on left
+%----------------------------------------------------------------
+\geometry{
+    a4paper,
+    top=1.0in,
+    bottom=1.0in,
+    left=1.5in,
+    right=1.0in,
+    headheight=15pt
+}
+
+%----------------------------------------------------------------
+% Spacing
+%----------------------------------------------------------------
+\onehalfspacing
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt plus 2pt}
+
+%----------------------------------------------------------------
+% Header / footer style
+%----------------------------------------------------------------
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[R]{\small\leftmark}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+
+\fancypagestyle{plain}{%
+  \fancyhf{}
+  \fancyfoot[C]{\thepage}
+  \renewcommand{\headrulewidth}{0pt}
+}
+
+%----------------------------------------------------------------
+% Chapter title formatting
+%----------------------------------------------------------------
+\titleformat{\chapter}[display]
+  {\normalfont\LARGE\bfseries\centering}
+  {Chapter \thechapter}{10pt}{\Large}
+\titlespacing*{\chapter}{0pt}{30pt}{20pt}
+
+%----------------------------------------------------------------
+% Listings style
+%----------------------------------------------------------------
+\lstset{
+    basicstyle=\ttfamily\small,
+    breaklines=true,
+    breakatwhitespace=false,
+    frame=single,
+    rulecolor=\color{gray!60},
+    backgroundcolor=\color{gray!5},
+    columns=fullflexible,
+    keepspaces=true,
+    xleftmargin=1em,
+    numbers=left,
+    numberstyle=\tiny\color{gray},
+    numbersep=5pt
+}
+
+%----------------------------------------------------------------
+% Hyperlink colors
+%----------------------------------------------------------------
+\hypersetup{
+    colorlinks=true,
+    linkcolor=black,
+    citecolor=black,
+    urlcolor=blue
+}
+
+%----------------------------------------------------------------
+% Table of Contents: depth
+%----------------------------------------------------------------
+\setcounter{tocdepth}{3}
+\setcounter{secnumdepth}{3}
+
+%================================================================
+\begin{document}
+
+%================================================================
+%  TITLE PAGE
+%================================================================
+\begin{titlepage}
+\centering
+\setstretch{1.3}
+
+{\Large\bfseries M.Tech.\ Dissertation Report}\\[8pt]
+{\large titled}\\[14pt]
+
+\rule{\linewidth}{1.5pt}\\[6pt]
+{\LARGE\bfseries LegalRAG: A Hybrid Retrieval-Augmented Generation\\[4pt]
+Framework for Indian Legal Document Analysis}\\[6pt]
+\rule{\linewidth}{1.5pt}\\[16pt]
+
+{\large Submitted in partial fulfilment towards the award of degree of}\\[8pt]
+{\Large\bfseries MASTER OF TECHNOLOGY}\\[6pt]
+{\large in}\\[6pt]
+{\Large\bfseries COMPUTER SCIENCE AND ENGINEERING\\[4pt]
+WITH SPECIALIZATION IN DATA SCIENCE}\\[20pt]
+
+{\large by}\\[10pt]
+{\Large\bfseries Mr.\ Name of student}\\[4pt]
+{\large ADMISSION NUMBER}\\[20pt]
+
+{\large \textbf{Supervisor}}\\[6pt]
+Dr./Prof./Shri supervisor1 name, SVNIT, Surat\\
+Dr.\ ExternalGuideName, CompanyName, Mumbai\\[20pt]
+
+{\large\bfseries 2025\,--\,2026}\\[24pt]
+
+\includegraphics[width=2.2cm]{svnit_logo}\\[8pt]
+
+{\Large\bfseries Department of Computer Science And Engineering}\\[6pt]
+{\Large\bfseries SARDAR VALLABHBHAI NATIONAL INSTITUTE}\\
+{\Large\bfseries OF TECHNOLOGY, SURAT}
+
+\end{titlepage}
+
+%================================================================
+%  DECLARATION
+%================================================================
+\cleardoublepage
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries SARDAR VALLABHBHAI NATIONAL\\[4pt]
+INSTITUTE OF TECHNOLOGY, SURAT}\\[20pt]
+\rule{0.6\linewidth}{1pt}\\[12pt]
+{\Large\bfseries DECLARATION}\\[12pt]
+\rule{0.6\linewidth}{1pt}
+\end{center}
+\vspace{10pt}
+
+I hereby declare that the work being presented in this dissertation entitled
+\emph{``LegalRAG: A Hybrid Retrieval-Augmented Generation Framework for Indian
+Legal Document Analysis''} by me i.e.\ Mr.\ Name of student, bearing Admn.\ No:\
+ADMISSION NUMBER and submitted to the Department of Computer Science And
+Engineering at Sardar Vallabhbhai National Institute of Technology, Surat; is an
+authentic record of my own work carried out during the period of July 2025 to
+June 2026 under the supervision of Dr./Prof./Shri supervisor1 name.\ The matter
+presented in this report has not been submitted by me in any other
+University/Institute for any cause.
+
+Neither the source code therein nor the content of the project report have been
+copied or downloaded from any other source.\ I understand that my result grades
+would be revoked if later it is found to be so.
+
+\vspace{30pt}
+\hfill (Name of student)\\
+\hfill ADMISSION NUMBER\\[40pt]
+
+\noindent\textbf{Countersigned by:}\\[14pt]
+Dr./Prof./Shri supervisor1 name\\
+Associate Professor,\\
+Department of Computer Science and Engineering,\\
+Sardar Vallabhbhai National Institute of Technology,\\
+Surat~--~395007, Gujarat, India
+
+\vfill
+\begin{center}
+ii
+\end{center}
+
+%================================================================
+%  CERTIFICATE
+%================================================================
+\cleardoublepage
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries SARDAR VALLABHBHAI NATIONAL\\[4pt]
+INSTITUTE OF TECHNOLOGY, SURAT}\\[20pt]
+{\Large\bfseries C\,E\,R\,T\,I\,F\,I\,C\,A\,T\,E}
+\end{center}
+\vspace{12pt}
+
+This is to certify that the dissertation report entitled \emph{``LegalRAG: A Hybrid
+Retrieval-Augmented Generation Framework for Indian Legal Document Analysis''},
+prepared and presented by Mr.\ Name of student, bearing Admn.\ No:\ ADMISSION
+NUMBER of M.Tech.\ Semester-IV in Computer Science and Engineering with
+Specialization in Data Science, Department of Computer Science and Engineering,
+Sardar Vallabhbhai National Institute of Technology, Surat is satisfactory.
+
+\vspace{20pt}
+
+\noindent\textbf{Certified By}
+
+\vspace{20pt}
+
+\noindent
+\begin{tabular}{p{0.45\linewidth} p{0.45\linewidth}}
+Dr./Prof./Shri supervisor1 name & Dr.\ ExternalGuideName \\
+Associate Professor, & Associate Professor, \\
+Department of Computer & Department of Computer \\
+Science and Engineering, & Science and Engineering, \\
+Sardar Vallabhbhai National & Sardar Vallabhbhai National \\
+Institute of Technology, & Institute of Technology, \\
+Surat~--~395007, Gujarat & Surat~--~395007, Gujarat \\
+India & India \\
+\end{tabular}
+
+\vspace{30pt}
+
+\noindent\textbf{Jury's Signature}
+
+\vspace{20pt}
+
+\noindent
+\begin{tabular}{p{0.45\linewidth} p{0.45\linewidth}}
+\rule{4cm}{0.4pt} & \rule{4cm}{0.4pt} \\[4pt]
+PG Incharge, & Head, \\
+M.Tech in Computer & Department of Computer \\
+Science and Engineering, & Science and Engineering, \\
+SVNIT~--~Surat & SVNIT~--~Surat \\
+\end{tabular}
+
+\vfill
+\begin{center}
+iii
+\end{center}
+
+%================================================================
+%  APPROVAL SHEET
+%================================================================
+\cleardoublepage
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries SARDAR VALLABHBHAI NATIONAL\\[4pt]
+INSTITUTE OF TECHNOLOGY, SURAT}\\[10pt]
+{\large Department of Computer Science and Engineering}\\[4pt]
+{\large (2025\,--\,2026)}\\[16pt]
+{\Large\bfseries Approval Sheet}
+\end{center}
+\vspace{12pt}
+
+This is to state that the M.Tech.\ Dissertation Report entitled \emph{LegalRAG:
+A Hybrid Retrieval-Augmented Generation Framework for Indian Legal Document Analysis}
+submitted by Mr.\ Name of student (Admission No:\ ADMISSION NUMBER) is approved
+for the award of the degree of Master of Technology in Computer Science And
+Engineering with Specialization in Data Science.
+
+\vspace{20pt}
+
+\noindent\textbf{Board of Examiners}
+
+\vspace{16pt}
+
+\noindent
+\begin{tabular}{p{0.4\linewidth} p{0.5\linewidth}}
+\textbf{Examiners} & \rule{5cm}{0.4pt} \\[14pt]
+                   & \rule{5cm}{0.4pt} \\[20pt]
+\textbf{Supervisor} & \rule{5cm}{0.4pt} \\[20pt]
+\multicolumn{2}{l}{\textbf{Head, Department of Computer Science and Engineering}}\\[6pt]
+& \rule{5cm}{0.4pt} \\
+\end{tabular}
+
+\vspace{20pt}
+\noindent Date:\,\underline{\hspace{4cm}} \hfill Place:\,\underline{\hspace{4cm}}
+
+\vfill
+\begin{center}
+iv
+\end{center}
+
+%================================================================
+%  ACKNOWLEDGMENTS
+%================================================================
+\cleardoublepage
+\thispagestyle{plain}
+\begin{center}
+{\Large\bfseries Acknowledgments}
+\end{center}
+\vspace{10pt}
+
+I am deeply grateful to Dr./Prof./Shri supervisor1 name for the patient and
+insightful guidance provided throughout this project.\ Right from helping me
+narrow down the problem statement to sitting through long debugging sessions, his
+support was indispensable.\ The regular discussions we had -- sometimes running
+well past scheduled hours -- shaped both the technical direction and the writing
+of this dissertation in ways I could not have managed on my own.
+
+I would also like to thank the members of my research progress committee for
+their candid feedback at various milestones.\ Their critical questions pushed me
+to think more carefully about the retrieval design and about the real-world
+limitations of applying large language models to legal tasks.
+
+A sincere thank you goes to Dr.\ Sankita J.\ Patel, Head of Computer Science and
+Engineering at SVNIT Surat, for making the computing resources and laboratory
+infrastructure available for this work.\ Building and running the vector index,
+training the embedding and generative models, and running the benchmark pipeline
+all required sustained access to machines, and that was never a problem.
+
+Thanks are also due to the faculty and staff of the CSE department, SVNIT, whose
+collective effort keeps the department running smoothly and makes it a genuinely
+good place to study and work.
+
+Finally, I want to acknowledge my family for the constant encouragement and for
+tolerating the irregular hours that a project of this scope inevitably brings.
+
+\vspace{30pt}
+\hfill Name of student\\
+\hfill ADMISSION NUMBER\\
+
+\vfill
+\begin{center}
+v
+\end{center}
+
+%================================================================
+%  ABSTRACT
+%================================================================
+\cleardoublepage
+\thispagestyle{plain}
+\begin{center}
+{\Large\bfseries Abstract}
+\end{center}
+\vspace{8pt}
+
+This dissertation describes the design, implementation, and evaluation of
+\textit{LegalRAG}, a retrieval-augmented generation (RAG) system built specifically for Indian legal document analysis.\ The central motivation is that a single complaint filed in India may simultaneously engage criminal law, consumer protection, labour law, constitutional rights, and any number of special statutes -- a complexity that neither a keyword search tool nor a bare language model handles well.\ The system addresses this by constructing a searchable dense index over forty-one Indian legislative PDFs, combining BM25 sparse retrieval with FAISS-based dense semantic search, and orchestrating the entire query-to-answer flow through a four-node LangGraph pipeline.
+
+The knowledge base contains 20,112 text chunks derived from statutes covering criminal law (Bharatiya Nyaya Sanhita 2023, Bharatiya Nagarik Suraksha Sanhita 2023, Bharatiya Sakshya Adhiniyam 2023), constitutional law, corporate and insolvency law, intellectual property, consumer protection, labour codes, environmental statutes, and several domain-specific acts.\ Embeddings are generated using the \texttt{all-mpnet-base-v2} sentence-transformer (768 dimensions), and a cross-encoder model (\texttt{ms-marco-MiniLM-L-6-v2}) is used for two-stage reranking.\ The primary generation model is DeepSeek~V3.1, accessed through an OpenAI-compatible API, with \texttt{google/flan-t5-base} available as a fully local fallback.
+
+The pipeline incorporates a query-engineering node that expands legal abbreviations and reformulates failed queries, a hybrid retrieval node that fuses dense and sparse scores with a weighted combination ($\alpha = 0.65$ for dense, $0.35$ for BM25), a generation node constrained to produce valid JSON output, and an evaluation node that applies structural and semantic quality checks before routing to an automatic retry loop.
+
+Evaluation over a 400-query benchmark covering 33 Indian acts and 60 legal domains shows an act-level hit rate of 75.0\% at $K=10$ with a mean retrieval latency of 27.6~ms.\ A Streamlit web application and a command-line interface are provided as user-facing runtime paths.\ The dissertation documents the complete software architecture, all algorithmic choices with their rationale, the benchmark design and results, the logging and observability infrastructure, and a detailed analysis of failure modes and future work.
+
+\vspace{20pt}
+\noindent\textbf{Keywords:} Retrieval-augmented generation, Indian legal AI, FAISS dense retrieval, BM25 hybrid search, cross-encoder reranking, LangGraph orchestration, structured JSON generation, legal complaint analysis, sentence transformers.
+
+\vfill
+\begin{center}
+vi
+\end{center}
+
+%================================================================
+%  FRONT MATTER — page numbering
+%================================================================
+\cleardoublepage
+\pagenumbering{roman}
+\setcounter{page}{7}
+
+%----------------------------------------------------------------
+% Table of Contents
+%----------------------------------------------------------------
+\tableofcontents
+\newpage
+
+%----------------------------------------------------------------
+% List of Figures
+%----------------------------------------------------------------
+\listoffigures
+\addcontentsline{toc}{chapter}{List of Figures}
+\newpage
+
+%----------------------------------------------------------------
+% List of Tables
+%----------------------------------------------------------------
+\listoftables
+\addcontentsline{toc}{chapter}{List of Tables}
+\newpage
+
+%----------------------------------------------------------------
+% List of Acronyms
+%----------------------------------------------------------------
+\chapter*{List of Acronyms}
+\addcontentsline{toc}{chapter}{List of Acronyms}
+
+\begin{tabular}{p{0.20\linewidth} p{0.70\linewidth}}
+\textbf{API}   & Application Programming Interface \\
+\textbf{BM25}  & Best Match 25 (Okapi probabilistic retrieval function) \\
+\textbf{BNS}   & Bharatiya Nyaya Sanhita \\
+\textbf{BNSS}  & Bharatiya Nagarik Suraksha Sanhita \\
+\textbf{BSA}   & Bharatiya Sakshya Adhiniyam \\
+\textbf{CLI}   & Command-Line Interface \\
+\textbf{CPU}   & Central Processing Unit \\
+\textbf{DPR}   & Dense Passage Retrieval \\
+\textbf{FAISS} & Facebook AI Similarity Search \\
+\textbf{FP16}  & 16-bit Floating Point (half precision) \\
+\textbf{GPU}   & Graphics Processing Unit \\
+\textbf{HR}    & Hit Rate \\
+\textbf{IPC}   & Indian Penal Code (replaced by BNS in 2023) \\
+\textbf{IEA}   & Indian Evidence Act (replaced by BSA in 2023) \\
+\textbf{JSON}  & JavaScript Object Notation \\
+\textbf{LoRA}  & Low-Rank Adaptation \\
+\textbf{LLM}   & Large Language Model \\
+\textbf{MNRL}  & MultipleNegativesRankingLoss \\
+\textbf{MRR}   & Mean Reciprocal Rank \\
+\textbf{nDCG}  & Normalized Discounted Cumulative Gain \\
+\textbf{NLP}   & Natural Language Processing \\
+\textbf{PEFT}  & Parameter-Efficient Fine-Tuning \\
+\textbf{PDF}   & Portable Document Format \\
+\textbf{RAG}   & Retrieval-Augmented Generation \\
+\textbf{RERA}  & Real Estate (Regulation and Development) Act \\
+\textbf{ROUGE} & Recall-Oriented Understudy for Gisting Evaluation \\
+\textbf{SBERT} & Sentence-BERT \\
+\textbf{SHA}   & Secure Hash Algorithm \\
+\textbf{TTL}   & Time-to-Live \\
+\textbf{UI}    & User Interface \\
+\textbf{XSS}   & Cross-Site Scripting \\
+\end{tabular}
+
+\newpage
+
+%----------------------------------------------------------------
+% List of Publications
+%----------------------------------------------------------------
+\chapter*{List of Publications}
+\addcontentsline{toc}{chapter}{List of Publications}
+
+\begin{enumerate}[leftmargin=*, label={[\arabic*]}]
+\item Name of student, supervisor1 name, ``LegalRAG: Hybrid BM25--FAISS Retrieval with LangGraph Orchestration for Indian Legal Complaint Analysis,'' \textit{(Manuscript under preparation for submission to IEEE Access / EMNLP Findings)}, 2026.
+\end{enumerate}
+
+\newpage
+
+%================================================================
+%  MAIN MATTER
+%================================================================
+\cleardoublepage
+\pagenumbering{arabic}
+\setcounter{page}{1}
+
+%================================================================
+\chapter{Introduction}
+%================================================================
+
+\section{Motivation}
+
+India has one of the most complex legislative landscapes in the world.\ Depending on the nature of a dispute, a single complaint may invoke provisions from the Bharatiya Nyaya Sanhita, the Consumer Protection Act, the Information Technology Act, relevant labour codes, and the Constitution all at once.\ A domestic violence complaint, for instance, touches criminal law, the Protection of Women from Domestic Violence Act, the Code of Civil Procedure, and family-law statutes simultaneously.\ This cross-domain character of Indian legal complaints poses a real challenge for both practitioners and the general public.\ Legal professionals working with complaints must mentally traverse multiple acts, and ordinary citizens filing complaints often have no reliable guide at all.
+
+At the same time, the last few years have seen large language models (LLMs) become genuinely capable of producing fluent, structured legal text.\ The gap between what these models can produce in principle and what they actually do in practice, however, is partly a hallucination problem.\ A model trained on general internet data will confidently cite the Indian Penal Code or the Code of Criminal Procedure even though both were repealed and replaced in 2023 by the Bharatiya Nyaya Sanhita and the Bharatiya Nagarik Suraksha Sanhita.\ It will invent section numbers.\ It will conflate provisions from different acts.\ For a legal application, these failures are not merely inconvenient; they can cause real harm.
+
+Retrieval-augmented generation (RAG)~\cite{lewis2020rag} offers a principled response to this problem.\ Rather than asking a language model to retrieve everything from its parameters, a RAG system maintains an indexed external corpus and conditions each answer on passages retrieved at query time.\ The answer is therefore anchored to actual text from actual statutes, making it easier to inspect, verify, and trace.\ The remaining question is how to build such a system well -- which retrieval methods to combine, how to chunk legal text, how to engineer prompts so the model stays within its evidence, and how to detect and recover from low-quality responses.
+
+This dissertation addresses that question through a working implementation called \textit{LegalRAG}.
+
+\section{Problem Statement}
+
+Given a natural-language complaint or legal query $q$ and a local corpus $\mathcal{D}$ of Indian legislative PDFs, produce a structured, grounded response that identifies the most applicable statutory provisions, characterises the complainant and the accused, specifies the nature and severity of each charge, and includes a plain-language note explaining limitations or suggested next steps -- all while avoiding statutory hallucinations and remaining consistent with the retrieved evidence.
+
+Formally, the retrieval stage seeks a ranked set of passages:
+\begin{equation}
+R(q) = \{d_1, d_2, \ldots, d_K\}, \quad d_i \in \mathcal{D}
+\end{equation}
+where each $d_i$ is a text chunk derived from a source statute and enriched with provenance metadata.\ The generation stage then produces:
+\begin{equation}
+y = G\bigl(q,\; R(q)\bigr)
+\end{equation}
+subject to the constraints that $y$ is valid JSON, that all cited laws are supported by $R(q)$, and that unsupported laws are omitted rather than invented.
+
+\section{Contributions}
+
+The principal contributions of this dissertation are as follows:
+
+\begin{enumerate}
+    \item A complete, running implementation of a hybrid legal RAG system for Indian statutes, covering PDF ingestion, dense and sparse indexing, fusion retrieval, cross-encoder reranking, LangGraph orchestration, structured generation, and web and CLI interfaces.
+
+    \item A four-node LangGraph pipeline with an adaptive quality-gate feedback loop that automatically reformulates queries and expands the retrieval window when the evaluation agent determines that an initial response is inadequate.
+
+    \item A 400-query ground-truth benchmark spanning 33 Indian acts and 60 legal domains, together with a reproducible evaluation protocol covering Precision@K, Recall@K, F1@K, MRR, and Hit Rate metrics.
+
+    \item A detailed analysis of system strengths and failure modes, including the effect of corpus naming conventions, distributional skew, and the distinction between retrieval precision and legal doctrinal correctness.
+\end{enumerate}
+
+\section{Scope and Limitations}
+
+The system is designed and evaluated as a legal information assistance tool, not as a substitute for qualified legal advice.\ The corpus covers forty-one Indian statutes and does not include case law, judicial interpretations, delegated regulations, or state-specific legislation.\ The evaluation uses a dataset constructed for retrieval testing; expert validation of answer correctness is identified as future work.\ Section~\ref{sec:limitations} discusses these boundaries in detail.
+
+\section{Organisation of the Dissertation}
+
+The remainder of this document is organized as follows.\ Chapter~2 reviews the theoretical foundations and related work across RAG systems, dense retrieval, legal NLP, and parameter-efficient fine-tuning methods.\ Chapter~3 presents the complete system design and implementation.\ Chapter~4 describes the experimental setup, benchmark results, and a discussion of failure modes.\ Chapter~5 concludes with a summary of findings and directions for future work.
+
+%================================================================
+\chapter{Theoretical Background \& Literature Survey}
+%================================================================
+
+\section{Retrieval-Augmented Generation}
+
+The fundamental idea behind retrieval-augmented generation is that a language model should be able to look things up rather than always relying on what it memorised during pretraining.\ Lewis et al.~\cite{lewis2020rag} demonstrated this on a collection of open-domain question answering tasks: instead of asking a parametric model for the answer directly, they used a DPR retriever to pull relevant Wikipedia passages at inference time, then conditioned generation on those passages.\ The system outperformed much larger purely parametric baselines.
+
+What made RAG particularly attractive was its inspectability.\ Because the evidence is retrieved rather than recalled, the system can in principle show a user which passages supported each claim.\ For legal AI this is especially valuable: a user or a lawyer can click through to the underlying statute and read it.
+
+There are, of course, challenges.\ If retrieval fails -- either because the corpus does not contain the relevant passage, or because the ranking model does not surface it -- the generator is left with irrelevant context, which it may ignore or, worse, misinterpret.\ Much of the engineering effort in a RAG system therefore goes into making retrieval as reliable as possible, and into teaching the generator to gracefully acknowledge when its evidence is inadequate.
+
+More recent work on RAG has introduced refinements like iterative retrieval, query decomposition, chain-of-thought reasoning over retrieved contexts, and learned retrievers fine-tuned end-to-end with the generator.\ The present system does not use any of these advanced variants; it follows a straightforward retrieve-then-generate pattern augmented by a rule-based query expansion stage and a feedback loop for automatic retry.
+
+\section{Dense Passage Retrieval}
+
+Karpukhin et al.~\cite{karpukhin2020dpr} showed that dense retrieval -- encoding queries and passages as dense vectors in a shared embedding space and using vector similarity for retrieval -- can substantially outperform BM25 sparse retrieval on open-domain question answering benchmarks.\ The key insight was that dense encoders can capture semantic similarity that exact keyword overlap misses.\ If a complaint says ``my employer withheld my wages'', a dense retriever can match this to passages about ``failure to disburse remuneration'' even though the two share no words.
+
+The encoder used in DPR was a fine-tuned BERT model trained on question-answer pairs with a contrastive objective.\ Subsequent work showed that sentence-transformer models trained with siamese network objectives generalise better across domains without task-specific fine-tuning~\cite{reimers2019sbert}.
+
+\textit{LegalRAG} uses \texttt{all-mpnet-base-v2}, a strong general-purpose sentence-transformer from the \texttt{sentence-transformers} library.\ The model produces 768-dimensional embeddings and has shown competitive performance on semantic textual similarity benchmarks.\ A legal-domain encoder such as Legal-BERT~\cite{chalkidis2020legalbert} would likely perform better on statutory text, and substituting one in is a natural direction for future work.
+
+\section{BM25 and Sparse Retrieval}
+
+BM25 (Best Match 25) is a probabilistic retrieval function that ranks passages by their term overlap with the query, normalised by passage length and a saturation parameter.\ For a query $q = (q_1, \ldots, q_n)$ and a passage $D$, the BM25 score is:
+
+\begin{equation}
+\text{BM25}(D, q) = \sum_{i=1}^{n} \text{IDF}(q_i) \cdot \frac{f(q_i, D) \cdot (k_1 + 1)}{f(q_i, D) + k_1 \cdot \left(1 - b + b \cdot \frac{|D|}{\text{avgdl}}\right)}
+\end{equation}
+
+where $f(q_i, D)$ is the frequency of term $q_i$ in passage $D$, $|D|$ is the passage length, $\text{avgdl}$ is the average passage length, and $k_1$, $b$ are free parameters (typical values: $k_1 = 1.5$, $b = 0.75$).
+
+Despite its simplicity, BM25 remains a strong baseline because it is exact for term matches.\ If a user mentions a specific section number or act name, BM25 will surface passages containing those exact tokens with high confidence, whereas a dense retriever may spread probability across semantically similar but lexically different passages.\ For legal retrieval, where exact statute citations often appear in complaints, BM25 provides complementary signal to semantic embeddings.\ Hybrid systems that combine the two consistently outperform either alone~\cite{chen2022hybrid}, and the system described here fuses their scores at the candidate-selection stage.
+
+\section{Cross-Encoder Reranking}
+
+A bi-encoder dense retriever embeds queries and passages independently and uses vector arithmetic for scoring.\ This is computationally efficient but pays a precision price: the encoder does not see the full joint context of query and passage together.
+
+A cross-encoder takes the query and a candidate passage as a joint input sequence, applies full self-attention across both, and produces a single scalar relevance score.\ Because the model can attend to every token of both the query and the passage simultaneously, it can detect subtler relevance signals.\ The trade-off is that cross-encoders are about two orders of magnitude slower than bi-encoders, making them impractical for scoring all passages in a large index.
+
+The standard solution, adopted here, is a two-stage pipeline: a fast bi-encoder retrieves the top $K_0 = 20$ candidates, and the cross-encoder rescores only those twenty.\ The final top-$K = 10$ results come from the reranked set.\ The cross-encoder used is \texttt{ms-marco-MiniLM-L-6-v2}, trained on the MS~MARCO passage ranking dataset.\ This is a general-purpose model; a cross-encoder trained specifically on Indian legal passage pairs would likely further improve precision.
+
+\section{FAISS: Billion-Scale Similarity Search}
+
+FAISS (Facebook AI Similarity Search)~\cite{johnson2017faiss} is the standard open-source library for dense vector indexing and similarity search.\ It supports a range of index types with different trade-offs between exact versus approximate search, memory usage, and throughput.
+
+At the current corpus scale (20,112 vectors, 768 dimensions), the system uses \texttt{IndexFlatIP}, a flat inner-product index that performs exact nearest-neighbour search.\ Because all embeddings are L2-normalised before indexing, inner product is equivalent to cosine similarity.\ The flat index stores $20{,}112 \times 768 \times 4 \approx 61.8$~MB of float32 data.\ The serialized pickle file is 73.59~MB, which includes the metadata Python lists and object overhead.
+
+For larger corpora, FAISS offers hierarchical navigable small-world (HNSW) graphs and inverted file indices with product quantisation.\ The configuration already contains HNSW parameters (M=32, efConstruction=200), anticipating future corpus growth.
+
+\section{LangGraph and LLM Orchestration}
+
+LangGraph is a library for constructing stateful multi-actor LLM pipelines as directed graphs.\ Each node in the graph receives a typed state object, performs some computation (retrieval, generation, evaluation), and returns an updated state.\ Edges can be static (always follow this path) or conditional (route based on state values).\ This makes it easy to implement feedback loops, retries, and branching logic in a way that is explicit and readable.
+
+In the present system, LangGraph is used to build a four-node pipeline:\ query engineering, retrieval, generation, and evaluation.\ The evaluation node either terminates the pipeline or routes control back to the query engineering node for up to two retry cycles.\ This adaptive loop is the primary mechanism for improving answer quality when an initial retrieval-generation pass produces inadequate output.
+
+\section{Large Language Models and Prompt Engineering}
+
+Recent LLMs -- GPT-4, Claude, Gemini, DeepSeek, Llama variants -- are capable of following complex natural-language instructions, producing structured output in specified formats, and identifying when provided evidence is insufficient.\ These capabilities are essential for legal applications.
+
+Prompt engineering exploits these capabilities through careful instruction design.\ The system prompt establishes the model's role and constraints; the user prompt delivers the complaint, the retrieved contexts, and a detailed specification of the required JSON output format.\ Rules in the prompt instruct the model to avoid outdated statutes, prefer current equivalents, and explicitly flag insufficient evidence rather than fabricating citations.
+
+Structured output -- asking the model to return JSON rather than free prose -- serves several purposes.\ It makes the response machine-readable for downstream processing.\ It defines a clear schema that makes automated validation feasible.\ It discourages verbose padding and forces the model to be specific about which laws, sections, and penalties are applicable.\ As discussed in Chapter~3, the system uses a brace-counting parser rather than a regex for JSON extraction, which is more robust against hallucinated text surrounding the JSON object.
+
+\section{Parameter-Efficient Fine-Tuning}
+
+Fine-tuning a large model end-to-end requires updating billions of parameters, which is computationally expensive and often leads to catastrophic forgetting of general capabilities.\ Low-Rank Adaptation (LoRA)~\cite{hu2021lora} addresses this by injecting trainable rank-decomposition matrices into the attention layers of a frozen base model.\ If the original weight matrix is $W \in \mathbb{R}^{d \times k}$, LoRA adds:
+
+\begin{equation}
+W' = W + \Delta W = W + BA
+\end{equation}
+
+where $B \in \mathbb{R}^{d \times r}$ and $A \in \mathbb{R}^{r \times k}$ with rank $r \ll \min(d,k)$.\ The number of trainable parameters is $r(d + k)$ instead of $dk$.\ At rank $r=16$ with $d=k=768$ (T5 attention projection), this reduces trainable parameters by a factor of 48.
+
+In the present system, LoRA is applied to the query and value projection matrices of \texttt{flan-t5-base} with $r=16$, $\alpha=32$ (effective scale $= \alpha/r = 2.0$), and dropout rate 0.05.\ This produces 1,769,472 trainable parameters out of 249,347,328 total -- approximately 0.71\%.
+
+\section{Legal NLP and Indian Legal AI}
+
+Domain-specific pretraining has shown consistent gains in legal NLP.\ Legal-BERT~\cite{chalkidis2020legalbert} was pretrained on EU legislation, UK court decisions, and US contracts, and outperformed general-purpose BERT on legal text classification and question answering.\ Similar work has been done for specific jurisdictions including the US, the EU, and Germany.
+
+For Indian law specifically, the research landscape is considerably thinner.\ Most public work focuses on named-entity recognition in Indian court judgments, rhetorical role labeling, and judgment summarisation.\ There is limited publicly available work on statute retrieval from the perspective of a complainant filing a first information report, which is the core use case here.\ The present system therefore operates without a domain-specific encoder or a legal-domain reranker, both of which are identified as future work.
+
+\section{Identified Research Gaps}
+
+Based on the survey above, the following gaps motivate the design choices in this dissertation:
+
+\begin{enumerate}
+    \item No publicly available end-to-end RAG system exists for Indian statute retrieval that handles multi-domain complaints with hybrid BM25/dense search.
+    \item Existing legal NLP systems for India focus on court judgments rather than statutory provisions, leaving the complaint-to-statute mapping problem largely unaddressed.
+    \item The combination of a LangGraph adaptive feedback loop with a structured JSON evaluation agent for automatic quality control has not been applied to Indian legal RAG.
+    \item Few systems in this space expose both a web UI and a CLI with a reproducible benchmark protocol and comprehensive logging and audit infrastructure.
+\end{enumerate}
+
+%================================================================
+\chapter{Implementation and Proposed Methodology}
+%================================================================
+
+\section{System Overview}
+
+The system is built around a single online inference layer that processes user queries in real time.\ Figure~\ref{fig:arch} illustrates the overall architecture.
+
+\begin{figure}[htbp]
+\centering
+% Placeholder: replace with actual architecture diagram
+\fbox{\parbox{0.85\linewidth}{\centering\vspace{60pt}
+[Architecture diagram: RAG pipeline ---
+query $\to$ engineer $\to$ retrieve $\to$ generate $\to$ evaluate --- with adaptive retry loop]
+\vspace{60pt}}}
+\caption{High-level system architecture of LegalRAG.}
+\label{fig:arch}
+\end{figure}
+
+Every user query is processed through four stages: query engineering, hybrid retrieval, LLM generation, and evaluation.\ A feedback loop between the evaluation node and the query engineering node allows the pipeline to retry with a reformulated query and a larger retrieval window when the first attempt fails the quality check.\ The system supports two user interfaces: a Streamlit web application and a command-line interface.
+
+\section{Corpus Preparation and Knowledge Base Construction}
+\label{sec:corpus}
+
+\subsection{Document Collection}
+
+The corpus (\texttt{legal\_docs/}) contains forty-one Indian legislative PDFs.\ The collection spans multiple legal domains: criminal law, constitutional law, civil procedure, corporate and insolvency law, labour codes, intellectual property, consumer protection, cyber law, taxation, environmental law, and specialist statutes including POCSO, the POSH Act, the SC/ST Prevention of Atrocities Act, and the NDPS Act.\ Table~\ref{tab:corpusdomains} summarises the domain coverage.
+
+\begin{table}[htbp]
+\centering
+\caption{Domain Coverage of the Legal Corpus}
+\label{tab:corpusdomains}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{p{0.30\linewidth} p{0.60\linewidth}}
+\toprule
+\textbf{Domain} & \textbf{Representative Statutes} \\
+\midrule
+Criminal / Procedure / Evidence & BNS 2023, BNSS 2023, BSA 2023, NDPS Act, PMLA, POCSO, JJ Act, SC/ST Act \\
+Civil / Commercial / Property & Indian Contract Act, CPC, Arbitration Act, Consumer Protection Act, RERA \\
+Corporate / Market & Companies Act 2013, Competition Act, IBC \\
+Labour / Workplace & Industrial Relations Code, Code on Wages, POSH Act, EPF Act \\
+Family / Protection & Hindu Marriage Act, Special Marriage Act, DV Act, Family Courts Act \\
+Constitutional / Administrative & Constitution of India, RTI Act, Tribunals Reforms Act 2021 \\
+IP / Cyber / Tax / Environment & Copyright Act, Patents Act, Trade Marks Act, IT Act, Income Tax Act, Wildlife Act, EP Act \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{PDF Text Extraction and Normalisation}
+
+Each PDF is opened with PyMuPDF (\texttt{fitz}).\ Text is extracted page by page using \texttt{page.get\_text("text")}, which retrieves the text layer embedded in the PDF.\ Scanned pages without embedded text are skipped; there is no secondary OCR.\ The cleaned text for each page is passed through a normalisation step that removes control characters and collapses redundant whitespace while preserving case, punctuation, and legal abbreviations.\ Lowercasing was deliberately avoided because it destroys meaningful distinctions in legal text (e.g., ``Section 302'' vs ``section 302'', or named acts cited in uppercase abbreviation).
+
+Sentence segmentation is performed using spaCy's \texttt{en\_core\_web\_sm} model before chunking.\ This step has a measurable effect on chunk quality: without sentence-level segmentation, the recursive splitter occasionally cuts in the middle of a legal proposition.\ A regex-based fallback is available if spaCy is not installed.
+
+\subsection{Chunking Strategy}
+
+Chunking is handled by LangChain's \texttt{RecursiveCharacterTextSplitter} with a maximum chunk size of 700~characters and an overlap of 85~characters ($\approx$12.1\%).\ The splitter tries separators in the following priority order before falling back to smaller units:
+
+\begin{center}
+\texttt{``\textbackslash n\textbackslash nSection ''} $\to$
+\texttt{``\textbackslash n\textbackslash nArticle ''} $\to$
+\texttt{``\textbackslash n\textbackslash nClause ''} $\to$
+\texttt{``\textbackslash n\textbackslash nRule ''} $\to$
+\texttt{``\textbackslash n\textbackslash nSchedule ''} $\to$
+\texttt{``\textbackslash n\textbackslash n''} $\to$
+\texttt{``\textbackslash n''} $\to$
+\texttt{`` ''} $\to$
+\texttt{``''}
+\end{center}
+
+This ordering biases chunk boundaries toward natural legal divisions.\ Whenever a chunk boundary can be placed at the start of a new section or article, it is.\ Only when no such boundary fits within the size limit does the splitter fall back to paragraph breaks and then line breaks.
+
+One important clarification: though the configuration parameter is labelled \texttt{CHUNK\_SIZE} in tokens, the underlying length function used by the splitter is the Python \texttt{len} function, which counts characters.\ So the effective unit is characters, not tokens.\ For the \texttt{all-mpnet-base-v2} tokeniser with typical legal text, 700~characters is roughly 120--140 subword tokens, well within the 384-token context window of the encoder.
+
+\subsection{Metadata Extraction}
+
+At chunk creation time, \texttt{LegalMetadataExtractor} appends a metadata dictionary to each chunk.\ The act name is derived from the filename stem by removing the extension and replacing underscores with spaces.\ This works well for descriptively named files (\texttt{consumer\_protection\_act.pdf} $\to$ ``consumer protection act'') but produces opaque identifiers for files with numeric or hash-based names.\ Section numbers are extracted from the first 500~characters of each chunk using a regular expression:
+
+\begin{lstlisting}[language=Python,caption={Section number extraction regular expression},label={lst:secregex}]
+pattern = r'(?:Section|Sec\.|Art\.|Article|Rule)\s+(\d+[A-Za-z]*(?:\(\d+\))?)'
+\end{lstlisting}
+
+The subsection level (0 for main section, 1 for sub-section, 2 for clause) is detected by checking whether the chunk text begins with a parenthetical like ``(1)'' or ``(a)''.\ Table~\ref{tab:metadata} lists all metadata fields stored per chunk.
+
+\begin{table}[htbp]
+\centering
+\caption{Chunk Metadata Schema}
+\label{tab:metadata}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{p{0.28\linewidth} p{0.62\linewidth}}
+\toprule
+\textbf{Field} & \textbf{Description} \\
+\midrule
+\texttt{source\_file} & Original PDF filename \\
+\texttt{file\_path} & Absolute path to source PDF \\
+\texttt{page\_number} & 1-indexed page from which the chunk was derived \\
+\texttt{chunk\_position} & Position within the page's chunk sequence \\
+\texttt{act\_name} & Derived from filename stem \\
+\texttt{section\_number} & Regex-extracted section or article number \\
+\texttt{subsection\_level} & 0 = main section, 1 = sub-section, 2 = clause \\
+\texttt{is\_complete\_section} & Heuristic flag (True if text does not end with a comma) \\
+\texttt{text\_length} & Character count \\
+\texttt{source\_type} & Static label: ``statute'' \\
+\texttt{processing\_timestamp} & UTC creation time \\
+\texttt{retrieval\_score} & Dense similarity score (populated at query time) \\
+\texttt{reranking\_score} & Cross-encoder score (populated at query time) \\
+\texttt{chunk\_rank} & Final rank after reranking \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{FAISS Index Construction}
+
+After chunking, all texts are encoded in batches of 32 using \texttt{SentenceTransformer.encode()}.\ The resulting embedding matrix is L2-normalised so that inner product equals cosine similarity.\ A \texttt{faiss.IndexFlatIP} (flat inner-product index) is built with the normalised embeddings.
+
+The final index, along with the raw texts, metadata list, embedding model identifier, index type label, creation timestamp, and vector dimension, is serialised with \texttt{pickle.dump} to \texttt{faiss\_index.pkl}.\ This makes the index self-describing: loading the pickle file provides everything needed to perform a search without external configuration.\ The resulting file is approximately 600~MB for the current corpus.
+
+The resulting index statistics are summarised in Table~\ref{tab:indexstats}.
+
+\begin{table}[htbp]
+\centering
+\caption{Knowledge Base and FAISS Index Statistics}
+\label{tab:indexstats}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{p{0.56\linewidth} r}
+\toprule
+\textbf{Statistic} & \textbf{Value} \\
+\midrule
+Number of source PDFs & 41 \\
+Total indexed chunks & 20,112 \\
+Embedding dimension & 768 \\
+Index type & \texttt{faiss.IndexFlatIP} \\
+Chunks with extracted section metadata & $\approx$4,858 (24.2\%) \\
+Mean chunk length & 639 characters \\
+Median chunk length & 696 characters \\
+Embedding model & \texttt{all-mpnet-base-v2} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Hybrid Retrieval}
+\label{sec:retrieval}
+
+The retrieval module (\texttt{rag\_research.py}) implements the \texttt{FAISSRetrieverResearch} class.\ At initialisation it loads the FAISS index, rebuilds the BM25 index in memory from the stored texts, and loads the sentence-transformer and cross-encoder models.
+
+\subsection{BM25 Index Construction}
+
+When \texttt{FAISSRetrieverResearch} first loads, it calls \texttt{\_build\_bm25\_index()} which tokenises all 20,112 chunk texts by lowercasing and whitespace splitting, then builds a \texttt{BM25Okapi} index using the \texttt{rank-bm25} library.\ This takes a few seconds but creates an in-memory inverted index that supports fast score computation for arbitrary queries.
+
+\subsection{Retrieval Pipeline}
+
+\texttt{hybrid\_retrieve(query, k=10, alpha=0.65)} implements the full pipeline:
+
+\begin{enumerate}
+    \item \textbf{Empty query guard.} If the stripped query string is empty, the function returns an empty list immediately.
+    \item \textbf{Cache lookup.} The query string is hashed with SHA-256 combined with $k$ to form a cache key.\ If a non-expired cache file exists (TTL = 3600~s), the cached result is returned.
+    \item \textbf{Dense encoding.} The query is encoded with the sentence-transformer and L2-normalised.
+    \item \textbf{FAISS search.} The top $K_0 = 20$ candidates are retrieved by inner product.
+    \item \textbf{BM25 scoring.} BM25 scores are computed for all $K_0$ candidates against the query tokens.
+    \item \textbf{Min-max normalisation.} Both score vectors are normalised to $[0, 1]$.
+    \item \textbf{Score fusion.} The fused score for each candidate is:
+        \begin{equation}
+        s_{\text{fused}}^{(i)} = \alpha \cdot s_{\text{dense}}^{(i)} + (1 - \alpha) \cdot s_{\text{BM25}}^{(i)}, \quad \alpha = 0.65
+        \label{eq:fusion}
+        \end{equation}
+    \item \textbf{Cross-encoder reranking.} The cross-encoder scores all $K_0$ (query, passage) pairs and re-sorts the candidates.
+    \item \textbf{Top-K selection.} The final top $K = 10$ results are returned with all associated metadata and scores.
+    \item \textbf{Cache write.} Results are saved to the cache directory for future reuse.
+\end{enumerate}
+
+The fallback chain is: if \texttt{rank-bm25} is not installed, \texttt{retrieve()} is used instead (dense-only with reranking); if the cross-encoder fails to load, \texttt{retrieve\_basic()} is used (dense-only without reranking).
+
+\subsection{Act-Level Diversity Filtering}
+
+An optional method \texttt{retrieve\_with\_diversity()} wraps \texttt{hybrid\_retrieve()} with a post-hoc diversity step.\ The $k \times 2$ initial results are scanned in reranked order, and passages from acts already represented beyond a threshold count are dropped.\ This prevents a single large statute from occupying most of the top-$K$ positions -- a real risk given the corpus skew described in Section~\ref{sec:corpusskew}.\ The Streamlit UI exposes this as a toggle.
+
+\section{LangGraph Orchestration Pipeline}
+\label{sec:langgraph}
+
+The \texttt{LLMInterfaceResearch} class in \texttt{llm\_research.py} builds and runs a LangGraph pipeline.\ The pipeline state is a typed dictionary:
+
+\begin{lstlisting}[language=Python,caption={LangGraph pipeline state},label={lst:state}]
+class State(TypedDict):
+    query:          str    # current query (may be refined on retry)
+    original_query: str    # never overwritten -- used in retry prompts
+    contexts:       List[str]
+    response:       str
+    metadata:       Optional[Dict[str, Any]]
+    eval_attempts:  int    # retry counter (max 2)
+    dynamic_k:      int    # starts at 10, grows +5 per retry
+    quality_pass:   bool
+    eval_feedback:  str    # critique from evaluate_node
+\end{lstlisting}
+
+\subsection{Node 1: Query Engineering}
+
+The \texttt{query\_engineer\_node} runs differently on first call versus retry calls.\ On the first pass (when \texttt{eval\_attempts == 0}), it applies rule-based abbreviation expansion.\ Standard abbreviations are substituted using regular expression replacements:
+
+\begin{itemize}
+    \item IPC $\to$ Bharatiya Nyaya Sanhita (BNS)
+    \item CrPC $\to$ Bharatiya Nagarik Suraksha Sanhita (BNSS)
+    \item IEA $\to$ Bharatiya Sakshya Adhiniyam (BSA)
+    \item IT Act $\to$ Information Technology Act
+    \item POCSO, POSH, NDPS, PMLA, RTI, PCA $\to$ full act names
+\end{itemize}
+
+This is important because many complaints reference old abbreviations that no longer match the new statutes.\ Expanding them at query time before embedding ensures the dense retriever fetches passages from the correct replacement acts.
+
+On retry passes, the node calls \texttt{\_llm\_query\_engineer()}, which sends the original query and the evaluator's critique to the LLM with a focused reformulation prompt.\ The \texttt{dynamic\_k} counter is also incremented by 5, expanding the retrieval window on the assumption that the initial top-10 may have missed the correct passages.\ If the LLM API is unavailable, the original query is returned unchanged as a safe fallback.
+
+\subsection{Node 2: Retrieval}
+
+\texttt{retrieve\_node} calls \texttt{hybrid\_retrieve(state["query"], k=state["dynamic\_k"])} and formats the results into context strings of the form:
+
+\begin{center}
+\texttt{[Act Name — Section N — Page P]\textbackslash n\{chunk text\}}
+\end{center}
+
+This header format places provenance information directly in the context string that gets injected into the prompt, so the LLM has access to source attribution for every passage it reads.
+
+\subsection{Node 3: Generation}
+
+\texttt{generate\_node} constructs the full prompt and calls the LLM.\ The system prompt (from \texttt{RAGConfig.SYSTEM\_PROMPT}) establishes the model's role as a conservative multi-domain Indian legal reviewer.\ The user prompt delivers the complaint, the retrieved contexts, a strict JSON output schema, and explicit rules.\ The most important rules are:
+
+\begin{itemize}
+    \item Cite only laws that appear in or are directly supported by the provided contexts.
+    \item Avoid all references to IPC, CrPC, or IEA; use only BNS, BNSS, BSA.
+    \item If context is insufficient for some aspect, explicitly state ``Insufficient context for [aspect]'' in the \texttt{note} field.
+    \item Do not add text outside the JSON object.
+\end{itemize}
+
+The output JSON schema is:
+
+\begin{lstlisting}[caption={Required JSON output schema},label={lst:jsonschema}]
+{
+  "victim":  "Identified complainant or victim",
+  "culprit": "Identified accused",
+  "charges": [
+    {
+      "law":             "Act name + Section/Article",
+      "description":     "Brief description of offence or violation",
+      "bailable":        "Yes/No (omit for non-criminal)",
+      "cognizable":      "Yes/No (omit for non-criminal)",
+      "max_imprisonment":"e.g., Up to 7 years (omit if not applicable)",
+      "penalty":         "Fine details (omit if not applicable)",
+      "applicability":   "Individual/Group/Company (omit if obvious)"
+    }
+  ],
+  "note": "Clarifications, insufficiency statements, next steps"
+}
+\end{lstlisting}
+
+After the LLM returns its response, \texttt{\_validate\_json\_response()} attempts to extract a valid JSON object using a brace-counting algorithm.\ Starting from the first opening brace, the function increments a depth counter for each `\texttt{\{}' and decrements it for each `\texttt{\}}'.\ When depth reaches zero, the substring from the opening brace to the current position is extracted and passed to \texttt{json.loads()}.\ If that fails, the function attempts to strip Markdown code fences and repair trailing commas.\ If all three attempts fail, a structured error payload is returned rather than propagating raw malformed text.
+
+The API call itself is wrapped in a retry loop with up to three attempts and exponential backoff (sleep $2^a$ seconds before attempt $a$).\ The model is called with temperature 0.0 for deterministic output and a 120-second timeout.
+
+\subsection{Node 4: Evaluation}
+
+\texttt{evaluate\_node} applies a two-tier quality check.\ The structural tier verifies that:
+\begin{itemize}
+    \item The response is parseable as JSON.
+    \item The \texttt{charges} field is present and non-empty.
+    \item No \texttt{error} key is present in the response.
+    \item The response length exceeds 150~characters.
+\end{itemize}
+
+If the structural check passes and the LLM API is available, a semantic check is also performed.\ The evaluator sends the original query and the response to the LLM with the instruction: ``Reply with PASS if the response correctly identifies applicable Indian laws and sections, or FAIL: [reason] if it is incomplete or incorrect.''\ The first word of the reply determines the verdict.
+
+Routing logic is then applied:
+\begin{itemize}
+    \item If the check fails and \texttt{eval\_attempts} $< 2$: increment \texttt{eval\_attempts}, store the failure reason in \texttt{eval\_feedback}, and route back to \texttt{query\_engineer\_node}.
+    \item Otherwise: set \texttt{quality\_pass = True} and terminate.
+\end{itemize}
+
+The pipeline therefore makes at most three generation attempts (initial + two retries) before returning whatever the last attempt produced.
+
+\subsection{Graph Construction}
+
+The graph is constructed and compiled at \texttt{LLMInterfaceResearch} initialisation time:
+
+\begin{lstlisting}[language=Python,caption={LangGraph graph definition},label={lst:graph}]
+graph = StateGraph(State)
+graph.add_node("query_engineer", query_engineer_node)
+graph.add_node("retrieve",       retrieve_node)
+graph.add_node("generate",       generate_node)
+graph.add_node("evaluate",       evaluate_node)
+
+graph.set_entry_point("query_engineer")
+graph.add_edge("query_engineer", "retrieve")
+graph.add_edge("retrieve",       "generate")
+graph.add_edge("generate",       "evaluate")
+graph.add_conditional_edges(
+    "evaluate",
+    _route_after_evaluate,
+    {"query_engineer": "query_engineer", END: END}
+)
+compiled_graph = graph.compile()
+\end{lstlisting}
+
+\section{User Interfaces}
+
+\subsection{Streamlit Web Application}
+
+The Streamlit application (\texttt{app.py}) provides a chat-style interface.\ The backend (DeepSeek API vs.\ local HuggingFace model) is selectable from the sidebar.\ Retrieved contexts can be expanded per chunk.\ All LLM-generated strings are passed through \texttt{html.escape()} before being injected into HTML templates, preventing XSS.\ User feedback (thumbs up/down) is collected and appended to \texttt{feedback\_logs/feedback.jsonl} for future RLHF.
+
+\subsection{Command-Line Interface}
+
+\texttt{main\_research.py} provides an interactive complaint input mode and a single-query mode via \texttt{--query}.\ It initialises the full LangGraph pipeline and prints the structured response.\ If \texttt{OPENAI\_API\_KEY} is set, the DeepSeek API is used for generation; otherwise the system automatically falls back to the local \texttt{google/flan-t5-base} model, which requires no network access.
+
+\section{Logging and Observability}
+
+Three observability mechanisms are provided by \texttt{logger\_config.py}:
+
+\begin{enumerate}
+    \item \textbf{Structured JSON logs.}\ Rotating log files (10~MB per file, 5~backups) capture all operations with timestamps, module context, and free-form extra fields.
+    \item \textbf{MetricsTracker.}\ Records per-retrieval statistics (latency, score distributions, result counts) and per-generation statistics (token counts, latency, model name) to a per-session JSON report in \texttt{metrics/}.
+    \item \textbf{AuditLogger.}\ Writes full query--context--response--latency records to a JSONL file in \texttt{audit\_logs/}, supporting post-hoc legal review.
+\end{enumerate}
+
+%================================================================
+\chapter{Experimental Results and Discussion}
+%================================================================
+
+\section{Experimental Setup}
+
+All experiments were conducted on a Windows 10 workstation with a CPU-only configuration (no GPU acceleration), Python 3.13.7, and the dependency set listed in \texttt{requirements.txt} plus \texttt{rank-bm25}.\ The embedding and reranker models were loaded from a local HuggingFace cache with \texttt{HF\_HUB\_OFFLINE=1} to prevent network calls in a corporate proxy environment.
+
+\section{Benchmark Dataset}
+
+A ground-truth benchmark dataset (\texttt{benchmark\_dataset.json}) was constructed with 400~queries distributed across 33~Indian acts and 60~legal domains.\ Table~\ref{tab:benchmarkstats} summarises the dataset properties.
+
+\begin{table}[htbp]
+\centering
+\caption{Benchmark Dataset Statistics}
+\label{tab:benchmarkstats}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{p{0.50\linewidth} r}
+\toprule
+\textbf{Property} & \textbf{Value} \\
+\midrule
+Total queries & 400 \\
+Query IDs & GT-001 to GT-400 \\
+Acts covered & 33 \\
+Legal domains covered & 60 \\
+Easy queries & 98 \\
+Medium queries & 174 \\
+Hard queries & 128 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Each entry contains the query text, expected acts, expected section numbers, domain label, and difficulty label.\ Act names in the expected set were normalised against a dictionary of aliases (\texttt{\_ACT\_ALIASES}) using \texttt{difflib.SequenceMatcher} with a threshold of 0.75, to handle minor naming variations between the expected labels and the act names derived from PDF filenames.
+
+\section{Retrieval Evaluation}
+
+\subsection{Evaluation Metrics}
+
+Let $R_K(q)$ denote the set of $K$ retrieved acts for query $q$, and $G(q)$ the ground-truth relevant acts.\ The metrics are defined as follows:
+
+\begin{equation}
+\text{Precision@}K = \frac{|R_K(q) \cap G(q)|}{K}
+\end{equation}
+\begin{equation}
+\text{Recall@}K = \frac{|R_K(q) \cap G(q)|}{|G(q)|}
+\end{equation}
+\begin{equation}
+\text{F1@}K = \frac{2 \cdot \text{P@}K \cdot \text{R@}K}{\text{P@}K + \text{R@}K}
+\end{equation}
+\begin{equation}
+\text{MRR} = \frac{1}{|Q|} \sum_{i=1}^{|Q|} \frac{1}{\text{rank}_i}
+\end{equation}
+\begin{equation}
+\text{Hit Rate@}K = \frac{1}{|Q|} \sum_{i=1}^{|Q|} \mathbf{1}\bigl[\exists\,\text{relevant act in } R_K(q_i)\bigr]
+\end{equation}
+
+\subsection{Aggregate Results}
+
+Table~\ref{tab:aggregate_results} reports the aggregate benchmark results.
+
+\begin{table}[htbp]
+\centering
+\caption{Aggregate Retrieval Benchmark Results ($K=10$, 400 queries)}
+\label{tab:aggregate_results}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{p{0.50\linewidth} r}
+\toprule
+\textbf{Metric} & \textbf{Score} \\
+\midrule
+Act Hit Rate @ 10 & \textbf{75.0\%} \\
+Act Recall @ 10 & 72.9\% \\
+Act Precision @ 10 & 45.4\% \\
+Act F1 @ 10 & 51.4\% \\
+Act MRR & 0.564 \\
+Section Hit Rate @ 10 & 18.8\% \\
+Section Recall @ 10 & 7.9\% \\
+Mean Retrieval Latency & \textbf{27.6 ms} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+An act hit rate of 75.0\% means that for three-quarters of all queries, at least one passage from a relevant act appears in the top-10 retrieved chunks.\ This is a reasonable baseline for a system using general-purpose models on Indian legal text without any legal-specific pretraining.\ The low precision (45.4\%) relative to recall (72.9\%) reflects the fact that the top-10 set regularly includes contextually plausible but legally peripheral passages, which is typical for dense retrieval systems without tight relevance filtering.
+
+The mean retrieval latency of 27.6~ms covers the full pipeline from query encoding through FAISS search, BM25 scoring, score fusion, and cross-encoder reranking -- all on CPU.\ This is fast enough for interactive use.
+
+\subsection{Per-Domain Analysis}
+
+Table~\ref{tab:perdomain} shows act recall broken down by legal domain.\ Several domains achieve perfect 100\% act recall: arbitration, civil procedure, companies, competition, geographical indications, patents, POCSO, real estate, SC/ST, POSH, trademark, and wildlife.\ These domains have dedicated acts that are well-represented in the corpus with meaningful filenames, allowing the retriever to match queries reliably.
+
+\begin{table}[htbp]
+\centering
+\caption{Per-Domain Act Recall@10 (Selected Domains)}
+\label{tab:perdomain}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{p{0.35\linewidth} r r}
+\toprule
+\textbf{Domain} & \textbf{Queries} & \textbf{Act Recall@10} \\
+\midrule
+Arbitration & 10 & 100.0\% \\
+Civil procedure & 11 & 100.0\% \\
+Companies & 12 & 100.0\% \\
+POCSO & 11 & 100.0\% \\
+Real estate & 12 & 100.0\% \\
+Trademark & 10 & 100.0\% \\
+Wildlife & 11 & 100.0\% \\
+Labour & 12 & 91.7\% \\
+Money laundering & 10 & 90.0\% \\
+Cyber & 21 & 85.7\% \\
+Constitutional & 20 & 60.0\% \\
+Consumer & 19 & 47.4\% \\
+Criminal & 37 & \textbf{2.7\%} \\
+Family court & 8 & \textbf{0\%} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The two worst-performing domains reveal specific bugs rather than fundamental model limitations.\ The criminal domain suffers from the BNS PDF being stored under a hash-based filename (\texttt{650059fbb8f1a9\ldots.pdf}), which the act-name extraction logic cannot meaningfully resolve.\ Even though the BNS is present in the index and is semantically retrievable, the act alias matching step cannot recognise it, so the hit is not counted.\ The family court domain falls to zero because of a spacing issue in the \texttt{\_ACT\_ALIASES} dictionary where the normalised form of the Family Courts Act does not match any stored alias.\ Both bugs have clear fixes that would raise overall hit rate substantially.
+
+\subsection{Section-Level Retrieval}
+
+Section-level recall is considerably lower (7.9\%) than act-level recall (72.9\%).\ This reflects the difficulty of section extraction: the regex captures numbered section headings, but many relevant provisions appear in unnumbered sub-clauses, definitions sections, schedules, or explanations.\ Improving section-level retrieval requires either a more sophisticated legal structure parser or a purpose-built section detection model.
+
+\section{Analysis and Discussion}
+
+\subsection{Effect of Hybrid Retrieval}
+
+The decision to combine BM25 with dense retrieval is important for this domain.\ Legal complaints frequently contain specific statute citations, section numbers, and act abbreviations.\ BM25's exact-term matching gives strong signal for these cases even when the dense embedding space does not perfectly distinguish them.\ The choice of $\alpha = 0.65$ puts the majority weight on dense retrieval for semantic matching, while the 0.35 BM25 weight captures exact terminology.\ Ablating BM25 entirely (i.e., $\alpha = 1.0$) would likely reduce precision on queries containing specific section references.
+
+\subsection{Effect of the Evaluation Feedback Loop}
+
+The adaptive quality-gate loop adds latency (up to two additional retrieval-generation cycles) but provides a safety net for borderline responses.\ In practice, the loop primarily helps when:\ (a) the initial query was expressed with ambiguous terminology that benefited from LLM reformulation, or (b) the initial $k=10$ retrieval missed a critical passage that appeared at rank 11--15.\ For the large majority of queries where the first-pass structural check passes, the loop exits immediately with no extra cost.
+
+\subsection{Corpus Skew and Its Impact}
+\label{sec:corpusskew}
+
+The income tax act (\texttt{a1961-43.pdf}, 880~pages) alone accounts for 5,120 chunks -- 25.5\% of the entire index.\ During retrieval, this means that for any query touching financial or property topics, Income Tax Act passages will compete for top-K positions with passages from shorter, more directly relevant acts.\ The diversity filter partially mitigates this, but the fundamental solution is a more balanced corpus construction strategy: either sub-sampling over-represented acts during chunking, or applying a corpus-level re-weighting before indexing.
+
+\subsection{JSON Validation as a Quality Floor}
+
+The structured output constraint is one of the most practically useful design decisions in the system.\ By requiring valid JSON with specific fields, the system enables automated downstream processing, makes the evaluation node's structural check straightforward, and discourages the model from producing verbose non-actionable paragraphs.\ The brace-counting parser is more robust than a naive regex (\texttt{re.search(r'\{.*\}', text, re.DOTALL)}) because it correctly handles nested JSON objects and is immune to ReDoS attacks from pathological input.
+
+\subsection{Security Considerations}
+
+Because user-submitted legal complaints are interpolated directly into LLM prompts, the system is in principle vulnerable to prompt injection.\ A carefully crafted complaint could attempt to override the system prompt, cause the model to ignore retrieved context, or produce misleading output.\ The current system does not include adversarial input filtering.\ This is identified as a priority for future work, particularly if the system is deployed in a publicly accessible web environment.
+
+The \texttt{html.escape()} call in the Streamlit UI prevents XSS: any JavaScript or HTML tags the LLM might produce in its response are safely escaped before being rendered.\ API credentials are read only from environment variables; they are never hardcoded.
+
+%================================================================
+\chapter{Conclusion and Future Work}
+%================================================================
+
+\section{Summary of Contributions}
+
+This dissertation has presented LegalRAG, a complete retrieval-augmented generation system for Indian legal complaint analysis.\ The system constructs a 20,112-vector FAISS index over forty-one Indian legislative PDFs, combines BM25 and dense semantic retrieval with weighted score fusion, applies cross-encoder reranking, and orchestrates a four-node LangGraph pipeline with an adaptive quality-gate feedback loop.\ A 400-query benchmark evaluation shows an act-level hit rate of 75.0\% at a mean retrieval latency of 27.6~ms on CPU.
+
+The system is deployable through both a Streamlit web application and a command-line interface, and its logging, metrics, and audit infrastructure makes it suitable for iterative improvement and post-hoc analysis.
+
+\section{Key Findings}
+
+\begin{enumerate}
+    \item A hybrid BM25/FAISS retriever with cross-encoder reranking achieves 75.0\% act hit rate on Indian legal statute retrieval using general-purpose models.
+    \item The most significant performance gaps come from corpus maintenance issues (hash-based filenames, act alias mismatches) rather than fundamental model limitations.
+    \item Structured JSON output with a validation agent provides a meaningful quality floor: it does not guarantee legal correctness, but it does guarantee that malformed or structurally incomplete responses are caught and retried.
+    \item The four-node LangGraph pipeline with adaptive $k$ expansion and query reformulation is an effective orchestration strategy for legal RAG, and its feedback loop provides a principled mechanism for recovering from retrieval or generation failures.
+\end{enumerate}
+
+\section{Limitations}
+\label{sec:limitations}
+
+Several limitations should be acknowledged.\ First, the benchmark used for evaluation was constructed programmatically and has not undergone expert legal review.\ The 75.0\% hit rate measures whether a relevant act's passages appear in the top-10 retrieved chunks; it says nothing about whether the generated charge citations are legally correct.\ Second, the corpus covers forty-one central acts and does not include state-level legislation, judicial interpretations, delegated regulations, or recent amendments.\ Third, the generative model used in the fully local fallback path (\texttt{flan-t5-base}) is too small for production legal use.\ Fourth, the system has no adversarial robustness measures against prompt injection.
+
+\section{Future Work}
+
+Several directions are promising for follow-on work:
+
+\begin{enumerate}
+    \item \textbf{Expert-validated benchmark.}\ A benchmark annotated by practising Indian lawyers, covering legal accuracy, procedural correctness, and harmfulness of omissions, would transform this system into an empirically grounded legal AI contribution.
+
+    \item \textbf{Legal-domain embedding model.}\ Pretraining a sentence-transformer on a large corpus of Indian statutes, court judgments, and legal textbooks, then using it both for corpus indexing and query encoding, is the single change most likely to improve retrieval quality.
+
+    \item \textbf{Generative model fine-tuning.}\ Applying LoRA (rank~16) to a larger model such as LLaMA-3 8B or Mistral 7B, with 5{,}000+ training examples on a GPU, is the natural path to generating high-quality structured legal responses without relying on an external API.
+
+    \item \textbf{Corpus expansion and curation.}\ Adding state-level acts, recent amendments, delegated regulations, and Supreme Court interpretations would make the knowledge base substantially more complete.\ Consistent, descriptive PDF filenames would also fix the act-name extraction failures that currently suppress criminal domain scores.
+
+    \item \textbf{Section-level retrieval.}\ Building a dedicated legal structure parser to correctly segment acts into sections, sub-sections, clauses, and explanations would improve section-level hit rate beyond the current 18.8\%.
+
+    \item \textbf{Prompt injection hardening.}\ Adding input sanitisation, rate limiting, and adversarial prompt detection before production deployment is a security requirement.
+
+    \item \textbf{RLHF from user feedback.}\ The \texttt{feedback.jsonl} file already collects thumbs-up/thumbs-down ratings from the Streamlit UI.\ These ratings could be used to train a reward model and apply RLHF-style fine-tuning to improve generation quality.
+
+    \item \textbf{Citation verification.}\ Adding a post-generation verification step that cross-references each cited section against the stored chunk text would catch cases where the LLM produces a plausible-sounding but incorrect section number.
+\end{enumerate}
+
+%================================================================
+%  BIBLIOGRAPHY
+%================================================================
+\bibliographystyle{IEEEtranN}
+
+\begin{thebibliography}{00}
+
+\bibitem{lewis2020rag}
+P.~Lewis, E.~Perez, A.~Piktus, F.~Petroni, V.~Karpukhin, N.~Goyal, H.~K\"{u}ttler, M.~Lewis, W.-t.~Yih, T.~Rockt\"{a}schel, S.~Riedel, and D.~Kiela,
+``Retrieval-augmented generation for knowledge-intensive NLP tasks,''
+\textit{Advances in Neural Information Processing Systems (NeurIPS)},
+vol.~33, pp.~9459--9474, 2020.
+
+\bibitem{karpukhin2020dpr}
+V.~Karpukhin, B.~Oguz, S.~Min, P.~Lewis, L.~Wu, S.~Edunov, D.~Chen, and W.-t.~Yih,
+``Dense passage retrieval for open-domain question answering,''
+in \textit{Proc.\ Conf.\ Empirical Methods in Natural Language Processing (EMNLP)},
+pp.~6769--6781, 2020.
+
+\bibitem{reimers2019sbert}
+N.~Reimers and I.~Gurevych,
+``Sentence-BERT: Sentence embeddings using Siamese BERT-Networks,''
+in \textit{Proc.\ Conf.\ Empirical Methods in Natural Language Processing (EMNLP-IJCNLP)},
+pp.~3982--3992, 2019.
+
+\bibitem{johnson2017faiss}
+J.~Johnson, M.~Douze, and H.~J\'{e}gou,
+``Billion-scale similarity search with GPUs,''
+\textit{IEEE Transactions on Big Data},
+vol.~7, no.~3, pp.~535--547, 2021.
+
+\bibitem{raffel2020t5}
+C.~Raffel, N.~Shazeer, A.~Roberts, K.~Lee, S.~Narang, M.~Matena, Y.~Zhou, W.~Li, and P.~J.~Liu,
+``Exploring the limits of transfer learning with a unified text-to-text transformer,''
+\textit{Journal of Machine Learning Research},
+vol.~21, no.~140, pp.~1--67, 2020.
+
+\bibitem{chalkidis2020legalbert}
+I.~Chalkidis, M.~Fergadiotis, P.~Malakasiotis, N.~Aletras, and I.~Androutsopoulos,
+``LEGAL-BERT: The muppets straight out of law school,''
+in \textit{Findings of the Association for Computational Linguistics (EMNLP)},
+pp.~2898--2904, 2020.
+
+\bibitem{hu2021lora}
+E.~J.~Hu, Y.~Shen, P.~Wallis, Z.~Allen-Zhu, Y.~Li, S.~Wang, L.~Wang, and W.~Chen,
+``LoRA: Low-rank adaptation of large language models,''
+in \textit{Proc.\ International Conference on Learning Representations (ICLR)},
+2022.
+
+\bibitem{chen2022hybrid}
+J.~Chen, H.~Lin, X.~Han, and L.~Sun,
+``Benchmarking large language models in retrieval-augmented generation,''
+\textit{arXiv preprint arXiv:2309.01431},
+2023.
+
+\bibitem{robertson2009bm25}
+S.~Robertson and H.~Zaragoza,
+``The probabilistic relevance framework: BM25 and beyond,''
+\textit{Foundations and Trends in Information Retrieval},
+vol.~3, no.~4, pp.~333--389, 2009.
+
+\bibitem{nogueira2019rerank}
+R.~Nogueira and K.~Cho,
+``Passage re-ranking with BERT,''
+\textit{arXiv preprint arXiv:1901.04085},
+2019.
+
+\bibitem{izacard2021fid}
+G.~Izacard and E.~Grave,
+``Leveraging passage retrieval with generative models for open domain question answering,''
+in \textit{Proc.\ Conf.\ European Chapter of the Association for Computational Linguistics (EACL)},
+pp.~874--880, 2021.
+
+\bibitem{gao2023retrieval}
+Y.~Gao, Y.~Xiong, X.~Gao, K.~Jia, J.~Pan, Y.~Bi, Y.~Dai, J.~Sun, M.~Wang, and H.~Wang,
+``Retrieval-augmented generation for large language models: A survey,''
+\textit{arXiv preprint arXiv:2312.10997},
+2023.
+
+\end{thebibliography}
+
+%================================================================
+%  APPENDICES
+%================================================================
+\begin{appendices}
+
+\chapter{Complete JSON Output Schema and Validation Algorithm}
+
+The system requires all LLM responses to conform to the following schema.\ Any deviation triggers the repair or error-payload fallback described in Section~\ref{sec:langgraph}.
+
+\begin{lstlisting}[caption={Full expected output JSON schema},label={lst:fullschema}]
+{
+  "victim": "Identified complainant or victim, if determinable",
+  "culprit": "Identified accused or party, if determinable",
+  "charges": [
+    {
+      "law": "Full act name + Section or Article number",
+      "description": "Brief description of the relevant offence or violation",
+      "bailable": "Yes / No  (omit entirely for non-criminal charges)",
+      "cognizable": "Yes / No  (omit entirely for non-criminal charges)",
+      "max_imprisonment": "e.g., Up to 3 years  (omit if not applicable)",
+      "penalty": "Fine amount or description  (omit if not applicable)",
+      "applicability": "Individual / Group / Company  (omit if obvious)"
+    }
+  ],
+  "note": "Plain-language clarifications, insufficiency statements, or
+           recommended next steps for the complainant"
+}
+\end{lstlisting}
+
+The brace-counting JSON extraction algorithm:
+
+\begin{lstlisting}[language=Python,caption={Brace-counting JSON extractor},label={lst:brace}]
+def _extract_json_by_brace_counting(text: str) -> str:
+    start = text.find('{')
+    if start == -1:
+        raise ValueError("No opening brace found")
+    depth = 0
+    for i, ch in enumerate(text[start:], start=start):
+        if ch == '{':
+            depth += 1
+        elif ch == '}':
+            depth -= 1
+        if depth == 0:
+            return text[start:i + 1]
+    raise ValueError("Unbalanced braces in response")
+\end{lstlisting}
+
+\chapter{Corpus File Inventory}
+
+Table~\ref{tab:corpus_full} lists all files in \texttt{legal\_docs/} in descending page count order, along with their extracted chunk counts.
+
+\begin{longtable}{p{0.46\linewidth} r r}
+\caption{Complete Corpus File Inventory}\label{tab:corpus_full}\\
+\toprule
+\textbf{Filename} & \textbf{Pages} & \textbf{Chunks} \\
+\midrule
+\endfirsthead
+\multicolumn{3}{c}{\tablename~\thetable{} -- continued}\\
+\toprule
+\textbf{Filename} & \textbf{Pages} & \textbf{Chunks} \\
+\midrule
+\endhead
+\midrule\multicolumn{3}{r}{\textit{Continued on next page}}\\
+\endfoot
+\bottomrule
+\endlastfoot
+a1961-43.pdf (Income Tax Act) & 880 & 5,120 \\
+A2013-18.pdf (Companies Act) & 370 & 2,145 \\
+aA1908-05.pdf (Code of Civil Procedure) & 347 & 1,912 \\
+eng.pdf & 279 & 1,383 \\
+constitution\_of\_india.pdf & 268 & 960 \\
+aA2020-36.pdf & 113 & 675 \\
+a202345.pdf (BNS 2023) & 112 & 681 \\
+bsa\_iiitmanipur.pdf (BSA 2023) & 95 & 520 \\
+650059fbb8f1a9\ldots.pdf (BNS) & 86 & 472 \\
+the\_wild\_life\_act\_1972.pdf & 85 & 390 \\
+A1970-39.pdf (Patents Act) & 72 & 422 \\
+A2020-35.pdf & 68 & 356 \\
+Copyrightrules1957.pdf & 57 & 272 \\
+the\_trade\_marks\_act\_1999.pdf & 55 & 347 \\
+A187209.pdf (Indian Contract Act) & 53 & 301 \\
+a1996-26.pdf (Arbitration Act) & 52 & 273 \\
+showfile.pdf & 52 & 242 \\
+A2003-15.pdf & 47 & 243 \\
+A1882-04.pdf (Transfer of Property Act) & 46 & 273 \\
+A2003-12-2.pdf & 46 & 285 \\
+A2003-12.pdf & 46 & 285 \\
+jj\_act\_2015.pdf (Juvenile Justice Act) & 44 & 267 \\
+CPA2019.pdf (Consumer Protection Act) & 40 & 222 \\
+IBC\_amendment\_gazette.pdf & 37 & 188 \\
+it\_act\_2000\_updated.pdf & 36 & 214 \\
+RERA\_2016.pdf & 36 & 223 \\
+aA2019-29.pdf & 32 & 182 \\
+A1999-48.pdf (NDPS Act) & 28 & 175 \\
+aa2005.pdf (DV Act) & 25 & 122 \\
+special\_marriage\_act.pdf & 25 & 114 \\
+A1963-47.pdf (Specific Relief Act) & 17 & 86 \\
+AA2012-32.pdf (POCSO) & 17 & 96 \\
+Tribunals\_Reforms\_2021.pdf & 17 & 73 \\
+pc\_act\_1988.pdf (Prevention of Corruption) & 17 & 101 \\
+sc\_st\_act.pdf & 16 & 83 \\
+200016.pdf & 15 & 92 \\
+ep\_act\_1986.pdf (Environment Protection) & 15 & 60 \\
+A1955-25.pdf (Hindu Marriage Act) & 14 & 77 \\
+POSH\_Act.pdf & 14 & 68 \\
+DV\_Act\_2005.pdf & 12 & 65 \\
+a1984\_66.pdf (Family Courts Act) & 8 & 41 \\
+\end{longtable}
+
+\chapter{Benchmark Dataset Sample Entries}
+
+Three representative entries from \texttt{benchmark\_dataset.json} illustrating easy, medium, and hard query types:
+
+\begin{lstlisting}[caption={Easy query -- single act},label={lst:gt_easy}]
+{
+  "id": "GT-042",
+  "query": "Someone downloaded private photos from my phone without consent
+            and is sharing them online. What can I do?",
+  "expected_acts": ["Information Technology Act"],
+  "expected_sections": ["66E", "67"],
+  "domain": "cyber",
+  "difficulty": "easy",
+  "keywords": ["privacy", "photos", "online sharing", "cyber crime"]
+}
+\end{lstlisting}
+
+\begin{lstlisting}[caption={Medium query -- two acts},label={lst:gt_medium}]
+{
+  "id": "GT-156",
+  "query": "My builder took full payment but has not delivered the flat in
+            three years despite a registered agreement.",
+  "expected_acts": ["Real Estate (Regulation and Development) Act",
+                    "Indian Contract Act"],
+  "expected_sections": ["12", "18", "19"],
+  "domain": "real_estate",
+  "difficulty": "medium",
+  "keywords": ["builder", "flat", "delay", "agreement", "possession"]
+}
+\end{lstlisting}
+
+\begin{lstlisting}[caption={Hard query -- three acts, cross-domain},label={lst:gt_hard}]
+{
+  "id": "GT-311",
+  "query": "My employer has been deducting PF but not depositing with EPFO.
+            He has also threatened me with termination if I file a complaint.",
+  "expected_acts": ["Employees Provident Fund Act",
+                    "Industrial Disputes Act",
+                    "Bharatiya Nyaya Sanhita"],
+  "expected_sections": ["14", "2A", "352"],
+  "domain": "labour",
+  "difficulty": "hard",
+  "keywords": ["PF", "EPFO", "deduction", "termination threat", "intimidation"]
+}
+\end{lstlisting}
+
+\end{appendices}
+
+\end{document}
